@@ -1,0 +1,21 @@
+{
+	"luci-app-ksmbd": {
+		"description": "Grant access to LuCI app ksmbd",
+		"read": {
+			"file": {
+				"/etc/ksmbd/ksmbd.conf.template": [ "read" ],
+				"/usr/sbin/ksmbd.mountd": [ "exec" ],
+				"/sbin/modinfo": [ "exec" ],
+				"/etc/passwd": [ "read" ],
+				"/etc/group": [ "read" ]
+			},
+			"uci": [ "ksmbd" ]
+		},
+		"write": {
+			"file": {
+				"/etc/ksmbd/ksmbd.conf.template": [ "write" ]
+			},
+			"uci": [ "ksmbd" ]
+		}
+	}
+}
